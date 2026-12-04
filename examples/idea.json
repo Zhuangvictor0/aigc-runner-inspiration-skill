@@ -1,0 +1,15 @@
+{
+  "title": "五秒看懂产品结构",
+  "summary": "用于对比静帧和旋转展示的汇报草案。",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "## 想验证什么\n在五秒内看清产品的厚度和轮廓。\n\n## 怎么对照\n先看正面，再看旋转后的边缘。"
+    },
+    {
+      "type": "three",
+      "caption": "可旋转的几何草案",
+      "source": "const model = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 0.3), new THREE.MeshNormalMaterial());\nscene.add(model);\nanimate(t => model.rotation.y = t);"
+    }
+  ]
+}

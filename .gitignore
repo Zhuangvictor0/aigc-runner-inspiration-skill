@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+聚合平台账号密码与鉴权名称*.txt
