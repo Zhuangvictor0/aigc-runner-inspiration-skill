@@ -41,6 +41,8 @@ mavl-demo-key:
 
 只想换封面时，把新图片或封面要求和原灵感链接一起发给 Codex。
 
+企微文档里的编号表格有时在导出时会变成一串换行。Skill 可以恢复能识别行列的表格，再按表格发布。
+
 ## 文件位置
 
 - [Codex Skill 入口](skills/aigc-runner-inspiration/SKILL.md)

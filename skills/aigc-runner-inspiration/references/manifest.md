@@ -28,6 +28,16 @@
 
 标题最多 120 字符，简介和说明各最多 500 字符。正文需要 1 至 24 个内容块，共 192 KiB。更新时保留从 `get` 导出的 `coverId`，指定 `coverFile` 可以覆盖它。需要调整共创时提交真实的 `coauthorIds`，省略这个字段会保留旧名单。
 
+## 企微表格
+
+企微有时把一张表导出成一行，用 `<br>` 分隔所有单元格。对有加粗列标题和连续编号行标题的表格，`scripts/restore_wecom_tables.py` 会按顺序恢复列和行。脚本保留原有的 Markdown 表格和 HTML 表格。
+
+发布时用支持表格的 Markdown 渲染器把恢复后的内容转为富文本 HTML，确认生成了 `<table>`、`<th>` 和 `<td>`，再作为 `richText` 块提交。用户提供原始 HTML 表格时，可直接把表格放进 `richText`。若导出无法确定行列，优先使用原始表格或带格式的复制内容。
+
+```json
+{"type":"richText","html":"<table><thead><tr><th>阶段</th><th>产物</th></tr></thead><tbody><tr><td>验证</td><td>对照结果</td></tr></tbody></table>"}
+```
+
 ```sh
 PUBLISHER=~/.agents/skills/aigc-runner-inspiration/scripts/team_inspirations.py
 python3 "$PUBLISHER" list --query '产品展示'
